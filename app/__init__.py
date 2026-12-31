@@ -1,0 +1,1 @@
+"""XDCC Bridge application package."""

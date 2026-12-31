@@ -1,0 +1,9 @@
+services:
+  xdcc-bridge:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - IRC_HOST=${IRC_HOST:-}
+      - IRC_PORT=${IRC_PORT:-6667}
+      - IRC_NICK=${IRC_NICK:-xdcc-bridge}

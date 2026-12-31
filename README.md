@@ -1,2 +1,24 @@
 # xdcc-bridge
-Bridge XDCC/IRC downloads to Torznab and qBittorrent-compatible clients
+
+Starter application for bridging XDCC/IRC downloads to Torznab and
+qBittorrent-compatible clients.
+
+## Run with Docker
+
+```sh
+docker compose up --build
+```
+
+The API listens on `http://localhost:8080`. Available starter endpoints:
+
+- `GET /health`
+- `GET /api/torznab?t=caps`
+- `GET /api/torznab?t=search&q=...`
+- `GET /api/v2/app/version`
+- `POST /api/v2/auth/login`
+- `GET /api/v2/torrents/info`
+
+IRC settings can be supplied with `IRC_HOST`, `IRC_PORT`, and `IRC_NICK`.
+The Torznab search and qBittorrent torrent list currently return empty results;
+connect them to a configured scraper and transfer queue to enable searches and
+downloads.
