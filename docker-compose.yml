@@ -1,9 +1,25 @@
 services:
   xdcc-bridge:
-    build: .
-    ports:
-      - "${PORT:-8080}:8080"
+    # OPZIONE A: Se hai clonato la repo in una sottocartella (es. ./xdcc-bridge)
+    # build: ./xdcc-bridge
+    # OPZIONE B: Se hai già pubblicato l'immagine su Docker Hub / GHCR, commenta 'build' e usa:
+    # image: ghcr.io/bonfanticonsulting/xdcc-bridge:latest
+    container_name: xdcc-bridge
+    build: https://github.com/bonfanticonsulting/xdcc-bridge.git#main
     environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Rome
+      - XDCC_DOWNLOADER_URL=http://xdccdownloader:8888
       - IRC_HOST=${IRC_HOST:-}
       - IRC_PORT=${IRC_PORT:-6667}
       - IRC_NICK=${IRC_NICK:-xdcc-bridge}
+    ports:
+    # - "${PORT:-8080}:8080"
+      - "51074:8080" # Usa una porta valida (max 65535) per accedervi dall'esterno
+    volumes:
+      # IMPORTANTE: Usa lo STESSO identico percorso host dei tuoi container *arr!
+      - /home/userdata:/data
+    depends_on:
+      - xdccdownloader
+    restart: unless-stopped
