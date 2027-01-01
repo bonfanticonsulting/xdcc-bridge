@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="https://shields.io" alt="Status: Work in Progress" />
+  <img src="https://shields.io" alt="Version: Alpha" />
+  <img src="https://shields.io" alt="Docker" />
+</p>
+
+> [!WARNING]
+> **Progetto in fase di sviluppo (Alpha / WIP)**
+> Questo software è attualmente in costruzione attiva e **non è ancora completamente funzionante** per l'uso quotidiano. Alcune funzionalità (come lo scraping completo delle liste IRC e la coda di download) sono in fase di implementazione e potrebbero subire modifiche importanti senza preavviso.
+
 # xdcc-bridge
 
 Starter application for bridging XDCC/IRC downloads to Torznab and
