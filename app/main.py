@@ -4,6 +4,8 @@ from urllib.parse import parse_qs, urlparse
 from fastapi import FastAPI, Form, Query
 from fastapi.responses import PlainTextResponse, Response
 import httpx
+from datetime import datetime, timezone
+from email.utils import format_datetime
 
 app = FastAPI(title="XDCC Bridge", version="0.2.0")
 XDCC_URL = os.getenv("XDCC_DOWNLOADER_URL", "http://xdccdownloader:8888")
