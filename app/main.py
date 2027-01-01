@@ -42,6 +42,7 @@ async def torznab(t: str = Query("caps"), q: str = Query("")):
     item = ET.SubElement(ch, "item")
     ET.SubElement(item, "title").text = f"{q or 'Test.Release.2026.1080p'}.mkv"
     ET.SubElement(item, "guid").text = "xdcc-test-0001"
+    ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
     uri = "magnet:?xt=urn:btih:00000000000000000000000000000001&dn=Test.mkv&irc=irc.arabaphenix.it&chan=arabafenice&bot=TestBot&pack=1"
     ET.SubElement(item, "link").text = uri
     ET.SubElement(item, "enclosure", url=uri, length="1048576000", type="application/x-bittorrent")
