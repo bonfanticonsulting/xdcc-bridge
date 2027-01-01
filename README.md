@@ -1,12 +1,19 @@
 <p align="center">
+  <img src="xdcc-bridgelogo.png" alt="XDCC Bridge Logo" width="240" />
+</p>
+
+<h1 align="center">XDCC Bridge</h1>
+
+<p align="center">
   <img src="https://shields.io" alt="Status: Work in Progress" />
-  <img src="https://shields.io" alt="Version: Alpha" />
+  <img src="https://shields.io" alt="Release: Alpha" />
   <img src="https://shields.io" alt="Docker" />
 </p>
 
 > [!WARNING]
-> **Progetto in fase di sviluppo (Alpha / WIP)**
-> Questo software è attualmente in costruzione attiva e **non è ancora completamente funzionante** per l'uso quotidiano. Alcune funzionalità (come lo scraping completo delle liste IRC e la coda di download) sono in fase di implementazione e potrebbero subire modifiche importanti senza preavviso.
+> **Progetto in fase di sviluppo attivo (Alpha / WIP)**
+> Questo bridge è attualmente in corso di sviluppo e **non è ancora completamente funzionante** per un utilizzo stabile. L'emulazione delle API client/indexer è operativa, mentre lo scraping completo delle liste IRC e la gestione avanzata delle code sono in fase di implementazione.
+
 
 # xdcc-bridge
 
