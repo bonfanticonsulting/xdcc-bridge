@@ -8,6 +8,10 @@ app = FastAPI(title="XDCC Bridge", version="0.2.0")
 XDCC_URL = os.getenv("XDCC_DOWNLOADER_URL", "http://xdccdownloader:8888")
 SAVE_DIR = "/data/downloads/xdcc"
 JOBS: dict[str, dict] = {}
+CAT_STORE: dict[str, dict] = {
+    "prowlarr": {"name": "prowlarr", "savePath": SAVE_DIR},
+    "xdcc": {"name": "xdcc", "savePath": SAVE_DIR},
+}
 
 
 @app.get("/health")
@@ -48,15 +52,15 @@ async def qb_prefs():
 
 
 @app.get("/api/v2/torrents/categories")
-async def qb_categories():
-    return {"prowlarr": {"name": "prowlarr", "savePath": SAVE_DIR}, "xdcc": {"name": "xdcc", "savePath": SAVE_DIR}}
+async def get_cats():
+    return CAT_STORE
+
 
 @app.post("/api/v2/torrents/createCategory")
-async def qb_create_category(category: str = Form(""), savePath: str = Form("")):
-    return PlainTextResponse("Ok.")
-
 @app.post("/api/v2/torrents/editCategory")
-async def qb_edit_category(category: str = Form(""), savePath: str = Form("")):
+async def save_cat(category: str = Form(""), savePath: str = Form("")):
+    if category:
+        CAT_STORE[category] = {"name": category, "savePath": savePath or SAVE_DIR}
     return PlainTextResponse("Ok.")
 
 
@@ -85,4 +89,3 @@ async def qb_add(urls: str = Form(""), category: str = Form("xdcc")):
 @app.get("/api/v2/torrents/info")
 async def qb_info():
     return list(JOBS.values())
-
