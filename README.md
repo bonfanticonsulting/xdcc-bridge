@@ -6,7 +6,8 @@ qBittorrent-compatible clients.
 ## Run with Docker
 
 ```sh
-docker compose up --build
+
+docker compose build --no-cache xdcc-bridge && docker compose up -d xdcc-bridge
 ```
 
 The API listens on `http://localhost:8080`. Available starter endpoints:
