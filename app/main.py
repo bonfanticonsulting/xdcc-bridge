@@ -1,4 +1,5 @@
 import os
+import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs, urlparse
 from fastapi import FastAPI, Form, Query
 from fastapi.responses import PlainTextResponse, Response
@@ -13,21 +14,38 @@ CAT_STORE: dict[str, dict] = {
     "xdcc": {"name": "xdcc", "savePath": SAVE_DIR},
 }
 
-
 @app.get("/health")
 async def health():
     return {"status": "ok"}
-
 
 @app.get("/api/torznab")
 @app.get("/api")
 async def torznab(t: str = Query("caps"), q: str = Query("")):
     if t == "caps":
-        xml = '<caps><server title="XDCC Bridge"/><limits max="100" default="100"/><searching><search available="yes" supportedParams="q"/><tv-search available="yes" supportedParams="q,season,ep"/><movie-search available="yes" supportedParams="q"/><audio-search available="yes" supportedParams="q"/></searching><categories><category id="2000" name="Movies"/><category id="3000" name="Audio"/><category id="5000" name="TV"/><category id="6000" name="XXX"/></categories></caps>'
-        return Response(content=xml, media_type="application/xml")
-    xml = '<rss version="2.0" xmlns:torznab="http://torznab.com"><channel><title>XDCC Bridge</title></channel></rss>'
-    return Response(content=xml, media_type="application/xml")
+        root = ET.Element("caps")
+        ET.SubElement(root, "server", title="XDCC Bridge")
+        ET.SubElement(root, "limits", max="100", default="100")
+        srch = ET.SubElement(root, "searching")
+        for m in ["search", "tv-search", "movie-search", "audio-search"]:
+            ET.SubElement(srch, m, available="yes", supportedParams="q")
+        cats = ET.SubElement(root, "categories")
+        for cid, cname in [("2000", "Movies"), ("3000", "Audio"), ("5000", "TV"), ("6000", "XXX")]:
+            ET.SubElement(cats, "category", id=cid, name=cname)
+        return Response(content=ET.tostring(root, encoding="unicode"), media_type="application/xml")
 
+    ns = "http://torznab.com"
+    rss = ET.Element("rss", {"version": "2.0", "xmlns:torznab": ns})
+    ch = ET.SubElement(rss, "channel")
+    ET.SubElement(ch, "title").text = "XDCC Bridge"
+    item = ET.SubElement(ch, "item")
+    ET.SubElement(item, "title").text = f"{q or 'Test.Release.2026.1080p'}.mkv"
+    ET.SubElement(item, "guid").text = "xdcc-test-0001"
+    uri = "magnet:?xt=urn:btih:00000000000000000000000000000001&dn=Test.mkv&irc=irc.arabaphenix.it&chan=arabafenice&bot=TestBot&pack=1"
+    ET.SubElement(item, "link").text = uri
+    ET.SubElement(item, "enclosure", url=uri, length="1048576000", type="application/x-bittorrent")
+    for c in ["2000", "3000", "5000", "6000"]:
+        ET.SubElement(item, f"{{{ns}}}attr", name="category", value=c)
+    return Response(content=ET.tostring(rss, encoding="unicode"), media_type="application/xml")
 
 @app.post("/api/v2/auth/login")
 async def qb_login():
@@ -35,26 +53,21 @@ async def qb_login():
     res.set_cookie(key="SID", value="xdcc_bridge_session")
     return res
 
-
 @app.get("/api/v2/app/version")
 async def qb_version():
     return PlainTextResponse("v4.6.0")
-
 
 @app.get("/api/v2/app/webapiVersion")
 async def qb_webapi():
     return PlainTextResponse("2.9.3")
 
-
 @app.get("/api/v2/app/preferences")
 async def qb_prefs():
     return {"save_path": SAVE_DIR, "temp_path_enabled": False}
 
-
 @app.get("/api/v2/torrents/categories")
 async def get_cats():
     return CAT_STORE
-
 
 @app.post("/api/v2/torrents/createCategory")
 @app.post("/api/v2/torrents/editCategory")
@@ -62,7 +75,6 @@ async def save_cat(category: str = Form(""), savePath: str = Form("")):
     if category:
         CAT_STORE[category] = {"name": category, "savePath": savePath or SAVE_DIR}
     return PlainTextResponse("Ok.")
-
 
 @app.post("/api/v2/torrents/add")
 async def qb_add(urls: str = Form(""), category: str = Form("xdcc")):
@@ -84,7 +96,6 @@ async def qb_add(urls: str = Form(""), category: str = Form("xdcc")):
             except Exception:
                 pass
     return PlainTextResponse("Ok.")
-
 
 @app.get("/api/v2/torrents/info")
 async def qb_info():
