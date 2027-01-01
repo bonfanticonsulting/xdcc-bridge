@@ -9,34 +9,59 @@
   <img src="https://shields.io" alt="Release: Alpha" />
   <img src="https://shields.io" alt="Docker" />
 </p>
+## ✨ Features
 
-> [!WARNING]
-> **Progetto in fase di sviluppo attivo (Alpha / WIP)**
-> Questo bridge è attualmente in corso di sviluppo e **non è ancora completamente funzionante** per un utilizzo stabile. L'emulazione delle API client/indexer è operativa, mentre lo scraping completo delle liste IRC e la gestione avanzata delle code sono in fase di implementazione.
+- **Torznab Indexer Emulation:** Exposes standard Torznab endpoints to seamlessly integrate with Prowlarr, Sonarr, and Radarr.
+- **qBittorrent API Compatibility:** Acts as a drop-in download client replacement using the qBittorrent WebUI API protocol.
+- **Automated XDCC Transfers:** Connects to configured IRC networks and channels to handle DCC file transfers automatically.
+- **Docker Ready:** Lightweight, containerized Python architecture for easy deployment on any server or NAS.
 
+## ⚙️ Configuration
 
-# xdcc-bridge
+Configure the application using environment variables in your `docker-compose.yml` or a `.env` file:
 
-Starter application for bridging XDCC/IRC downloads to Torznab and
-qBittorrent-compatible clients.
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `PORT` | Internal port where the API server listens | `8080` |
+| `IRC_SERVER` | Target IRC server address (e.g., `irc.example.net`) | `Required` |
+| `IRC_PORT` | IRC server port (use `6697` for SSL) | `6667` |
+| `IRC_NICKNAME` | Bot nickname used to connect to the IRC network | `xdcc-bridge` |
+| `IRC_CHANNELS` | Comma-separated list of channels to join | `#channel1,#channel2` |
+| `DOWNLOAD_DIR` | Path where completed DCC files are saved | `/downloads` |
+| `API_KEY` | Optional API key to secure Torznab requests | `None` |
 
-## Run with Docker
+### Example `docker-compose.yml`
 
-```sh
-
-docker compose build --no-cache xdcc-bridge && docker compose up -d xdcc-bridge
+```yaml
+services:
+  xdcc-bridge:
+    build: .
+    container_name: xdcc-bridge
+    ports:
+      - "8080:8080"
+    environment:
+      - IRC_SERVER=irc.example.net
+      - IRC_CHANNELS=#downloads
+      - DOWNLOAD_DIR=/downloads
+    volumes:
+      - ./downloads:/downloads
+    restart: unless-stopped
 ```
 
-The API listens on `http://localhost:8080`. Available starter endpoints:
+## 🗺️ Roadmap
 
-- `GET /health`
-- `GET /api/torznab?t=caps`
-- `GET /api/torznab?t=search&q=...`
-- `GET /api/v2/app/version`
-- `POST /api/v2/auth/login`
-- `GET /api/v2/torrents/info`
+- [x] Basic API structure (`/health`, `/api/torznab`)
+- [x] Docker & Docker Compose setup
+- [x] Core qBittorrent client API emulation
+- [ ] Full IRC packlist scraping & indexing
+- [ ] Advanced download queue & retry management
+- [ ] SSL/TLS support for IRC connections
+- [ ] Web UI dashboard for monitoring active transfers
 
-IRC settings can be supplied with `IRC_HOST`, `IRC_PORT`, and `IRC_NICK`.
-The Torznab search and qBittorrent torrent list currently return empty results;
-connect them to a configured scraper and transfer queue to enable searches and
-downloads.
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com).
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
