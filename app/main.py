@@ -51,6 +51,14 @@ async def qb_prefs():
 async def qb_categories():
     return {"prowlarr": {"name": "prowlarr", "savePath": SAVE_DIR}, "xdcc": {"name": "xdcc", "savePath": SAVE_DIR}}
 
+@app.post("/api/v2/torrents/createCategory")
+async def qb_create_category(category: str = Form(""), savePath: str = Form("")):
+    return PlainTextResponse("Ok.")
+
+@app.post("/api/v2/torrents/editCategory")
+async def qb_edit_category(category: str = Form(""), savePath: str = Form("")):
+    return PlainTextResponse("Ok.")
+
 
 @app.post("/api/v2/torrents/add")
 async def qb_add(urls: str = Form(""), category: str = Form("xdcc")):
