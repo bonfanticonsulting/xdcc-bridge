@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="xdcc-bridgelogo.png" alt="XDCC Bridge Logo" width="240" />
+  <img src="xdcc-bridge.png" alt="XDCC Bridge Logo" width="240" />
 </p>
 
 <h1 align="center">XDCC Bridge</h1>
