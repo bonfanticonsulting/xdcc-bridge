@@ -9,6 +9,9 @@
   <img src="https://shields.io" alt="Release: Alpha" />
   <img src="https://shields.io" alt="Docker" />
 </p>
+> [!WARNING]
+> **Project in active development (Alpha / WIP)** This bridge is currently under development and is **not yet fully functional** for stable use. Client/indexer API emulation is operational, while full IRC list scraping and advanced queue management are still being implemented.
+
 ## ✨ Features
 
 - **Torznab Indexer Emulation:** Exposes standard Torznab endpoints to seamlessly integrate with Prowlarr, Sonarr, and Radarr.
