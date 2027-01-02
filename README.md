@@ -9,8 +9,12 @@
   <img src="https://shields.io" alt="Release: Alpha" />
   <img src="https://shields.io" alt="Docker" />
 </p>
+
+&nbsp;
+
 > [!WARNING]
-> **Project in active development (Alpha / WIP)** This bridge is currently under development and is **not yet fully functional** for stable use. Client/indexer API emulation is operational, while full IRC list scraping and advanced queue management are still being implemented.
+> **Active Development (Alpha / WIP)**
+> This project is still under construction and not ready for daily use. Core API endpoints work, but full IRC indexing and queue handling are incomplete.
 
 ## ✨ Features
 
